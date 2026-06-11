@@ -17,6 +17,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public function games()
+    {
+        return $this->belongsToMany(Game::class, 'users_games')
+            ->withPivot('player_color');
+    }
+
     /**
      * Get the attributes that should be cast.
      *

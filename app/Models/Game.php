@@ -11,10 +11,6 @@ class Game extends Model
 
     protected $fillable = ['is_finished', 'winner_id'];
 
-    protected $casts = [
-        'is_finished' => 'boolean',
-    ];
-
     public function moves()
     {
         return $this->hasMany(Move::class);
@@ -31,9 +27,9 @@ class Game extends Model
         return $this->belongsTo(User::class, 'winner_id');
     }
 
-    public function invitations()
+    public function invitation()
     {
-        return $this->hasMany(Invitation::class);
+        return $this->hasOne(Invitation::class);
     }
 
     public function colorFor($userId)
@@ -59,10 +55,8 @@ class Game extends Model
 
     public function board()
     {
-        // Start with an empty board.
         $board = array_fill(0, self::ROWS, array_fill(0, self::COLUMNS, 0));
 
-        // Fill in each move with the color of the player who made it.
         foreach ($this->moves as $move) {
             $board[$move->row][$move->column] = $this->colorFor($move->user_id);
         }
